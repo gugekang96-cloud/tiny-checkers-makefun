@@ -51,8 +51,8 @@ def ev(b,s):
   p=b[q]
   if not p:continue
   v=V[p]+(3-abs((q&3)*2+(q>>2&1)-3.5))
-  if p==1:v+=A[q>>2]
-  elif p==5:v+=A[7-(q>>2)]
+  if p==1:v+=A[q>>2]+(3 if q<4 else 0)
+  elif p==5:v+=A[7-(q>>2)]+(3 if q>=28 else 0)
   t+=v if(p>>2)==s else -v
  return t
 T={};nd=0
